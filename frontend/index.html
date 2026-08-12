@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quote Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Quote Generator</h1>
+      </header>
+      <main class="quote-box">
+        <p id="quote-text">' True failure is failure to try .'</p>
+        <p id="quote-author">— CYF</p>
+      </main>
+      <div class="button">
+        <button id="next-quote-btn">Next Quote</button>
+      </div>
+      <div class="new-quote-box">
+        <input id="new-quote" type="text" placeholder="Enter a quote" />
+        <input id="new-author" type="text" placeholder="Enter author" />
+        <button id="add-quote-btn">Add Quote</button>
+        <p id="success-message"></p>
+        <p id="error-message"></p>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
