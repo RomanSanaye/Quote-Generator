@@ -9,20 +9,20 @@ const port = process.env.PORT || 3000;
 const quotes = [
   {
     quote: "Success begins with the courage to start.",
-    author: "Ronaldo",
+    author: "Ronaldo"
   },
   {
     quote: "Small steps today build big futures tomorrow.",
-    author: "Lionel Messi",
+    author: "Lionel Messi"
   },
   {
     quote: "Discipline beats motivation when motivation fades.",
-    author: "Zinedine Zidane",
+    author: "Zinedine Zidane"
   },
   {
     quote: "Dreams work when you do consistently.",
-    author: "Neymar Jr.",
-  },
+    author: "Neymar Jr."
+  }
 ];
 
 function pickRandomQuote() {
@@ -53,18 +53,28 @@ app.post("/", (req, res) => {
     }
     if (typeof body != "object" || !("quote" in body) || !("author" in body)) {
       console.error(
-        `Failed to extract quote and author from post body: ${bodyString}`,
+        `Failed to extract quote and author from post body: ${bodyString}`
       );
       res
         .status(400)
         .send(
-          "Expected body to be a JSON object containing keys quote and author.",
+          "Expected body to be a JSON object containing keys quote and author."
         );
       return;
     }
+    if (typeof body.quote !== "string" || body.quote.trim() === "") {
+      res.status(400).send("Quote must be a non-empty string.");
+      return;
+    }
+
+    if (typeof body.author !== "string" || body.author.trim() === "") {
+      res.status(400).send("Author must be a non-empty string.");
+      return;
+    }
+
     quotes.push({
       quote: body.quote,
-      author: body.author,
+      author: body.author
     });
     res.send("ok");
   });
