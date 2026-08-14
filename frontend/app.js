@@ -35,16 +35,29 @@ addQuoteBtn.addEventListener("click", async () => {
 
     return;
   }
+  // Check if quote contains only numbers
+  if (/^\d+$/.test(quote.trim())) {
+    errorMessage.style.display = "block";
+    successMessage.style.display = "none";
+
+    errorMessage.textContent = "Quote cannot contain only numbers.";
+    newQuote.value = "";
+    newAuthor.value = "";
+    setTimeout(() => {
+      errorMessage.style.display = "none";
+    }, 3000);
+    return;
+  }
 
   const response = await fetch("http://localhost:3000/", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": "application/json"
     },
     body: JSON.stringify({
       quote: quote,
-      author: author,
-    }),
+      author: author
+    })
   });
 
   const result = await response.text();
@@ -54,6 +67,7 @@ addQuoteBtn.addEventListener("click", async () => {
   newQuote.value = "";
   newAuthor.value = "";
 
+  successMessage.style.display = "block";
   successMessage.textContent = "✓ Quote added successfully!";
   setTimeout(() => {
     successMessage.textContent = "";

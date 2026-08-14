@@ -72,6 +72,16 @@ app.post("/", (req, res) => {
       return;
     }
 
+    if (/^\d+$/.test(body.quote.trim())) {
+      res.status(400).send("Quote cannot contain only numbers.");
+      return;
+    }
+
+    if (/^\d+$/.test(body.author.trim())) {
+      res.status(400).send("Author cannot contain only numbers.");
+      return;
+    }
+
     quotes.push({
       quote: body.quote,
       author: body.author
