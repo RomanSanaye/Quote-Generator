@@ -8,7 +8,9 @@ const successMessage = document.getElementById("success-message");
 const errorMessage = document.getElementById("error-message");
 
 nextQuoteBtn.addEventListener("click", async () => {
-  const response = await fetch("http://localhost:3000/");
+  const response = await fetch(
+    "https://psh3zstb9feojvpdvobw2k9y.trainees.hosting.cyf.academy/",
+  );
   const quote = await response.json();
 
   quoteText.textContent = `' ${quote.quote} '`;
@@ -49,16 +51,19 @@ addQuoteBtn.addEventListener("click", async () => {
     return;
   }
 
-  const response = await fetch("http://localhost:3000/", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
+  const response = await fetch(
+    "https://psh3zstb9feojvpdvobw2k9y.trainees.hosting.cyf.academy/",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        quote: quote,
+        author: author,
+      }),
     },
-    body: JSON.stringify({
-      quote: quote,
-      author: author
-    })
-  });
+  );
 
   const result = await response.text();
 
